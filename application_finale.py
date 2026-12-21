@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template_string
 import tweepy
+import os
 import pickle
 import re
 import time
@@ -307,9 +308,9 @@ except FileNotFoundError:
     model = None
 
 # --------- API Twitter ----------------------
-BEARER_TOKEN = "AAAAAAAAAAAAAAAAAAAAAFV62QEAAAAAqhFqrDrTBajg2%2Bh1W%2F7P42VCtSw%3DIBZruaD7GgALbASeVOf6mN9qcFmD7zgF6RZmfmgDP1MrNv5ZcR"
+BEARER_TOKEN = os.environ.get("X_BEARER_TOKEN")
 client = None
-if BEARER_TOKEN and not BEARER_TOKEN.startswith("TON_"):
+if BEARER_TOKEN:
     try:
         client = tweepy.Client(bearer_token=BEARER_TOKEN)
     except Exception as e:

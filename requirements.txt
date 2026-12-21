@@ -1,0 +1,5 @@
+flask>=3.0
+tweepy>=4.14
+matplotlib>=3.8
+# Version utilisée pour entraîner sentiment_model.pkl
+scikit-learn==1.6.1
